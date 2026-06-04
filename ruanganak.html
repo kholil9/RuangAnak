@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klinik Ruang Anak – Tumbuh & Berkembang Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===================== CSS VARIABLES ===================== */
+  :root {
+    --olive: #97B76B;
+    --olive-dark: #7a9a52;
+    --olive-light: #b8d08a;
+    --olive-pale: #eef5e4;
+    --brown: #8B5A2B;
+    --brown-dark: #6d4420;
+    --brown-light: #c48b55;
+    --brown-pale: #f9f0e6;
+    --cream: #FDFBF7;
+    --warm-white: #FFF8F0;
+    --text-dark: #2d2416;
+    --text-mid: #5c4530;
+    --text-light: #8a7060;
+    --shadow-soft: 0 8px 40px rgba(139,90,43,0.10);
+    --shadow-card: 0 4px 24px rgba(139,90,43,0.13);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===================== FLOATING ICONS ===================== */
+  .float-icon {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.07;
+    font-size: 2rem;
+    animation: floatAround 18s ease-in-out infinite;
+  }
+  .float-icon:nth-child(1) { top: 8%; left: 3%; animation-duration: 14s; font-size: 1.6rem; }
+  .float-icon:nth-child(2) { top: 20%; right: 4%; animation-duration: 17s; animation-delay: -4s; }
+  .float-icon:nth-child(3) { top: 50%; left: 2%; animation-duration: 20s; animation-delay: -8s; font-size: 1.4rem; }
+  .float-icon:nth-child(4) { top: 70%; right: 3%; animation-duration: 16s; animation-delay: -2s; }
+  .float-icon:nth-child(5) { top: 85%; left: 6%; animation-duration: 19s; animation-delay: -10s; font-size: 1.8rem; }
+  @keyframes floatAround {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-24px) rotate(8deg); }
+    50% { transform: translateY(-12px) rotate(-5deg); }
+    75% { transform: translateY(-30px) rotate(10deg); }
+  }
+
+  /* ===================== NAVBAR ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(253,251,247,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(151,183,107,0.18);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(139,90,43,0.07);
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo img { height: 120px; }
+  .nav-logo span { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); font-weight: 700; line-height: 1.2; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-weight: 600; font-size: 0.92rem; transition: color 0.2s; position: relative; }
+  .nav-links a::after { content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px; background: var(--olive); transition: width 0.3s; border-radius: 2px; }
+  .nav-links a:hover { color: var(--olive-dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--olive); color: #fff; border: none; padding: 10px 22px;
+    border-radius: 50px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--olive-dark); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--brown); border-radius: 2px; transition: 0.3s; }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #f5f0e8 0%, #eef5e4 50%, #f9f0e6 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(151,183,107,0.15), transparent 70%);
+  }
+  .hero-bg-circle.c1 { width: 700px; height: 700px; top: -200px; right: -100px; }
+  .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: -100px; left: -50px; background: radial-gradient(circle, rgba(139,90,43,0.08), transparent 70%); }
+
+  .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; width: 100%; max-width: 1300px; margin: 0 auto; }
+  .hero-content { flex: 1; max-width: 560px; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(151,183,107,0.15); border: 1.5px solid rgba(151,183,107,0.35);
+    color: var(--olive-dark); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 700; margin-bottom: 1.5rem;
+    animation: fadeSlideIn 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.18;
+    color: var(--brown-dark);
+    margin-bottom: 1.2rem;
+    animation: fadeSlideIn 0.9s 0.15s ease both;
+  }
+  .hero-title em { color: var(--olive-dark); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-mid); line-height: 1.7;
+    margin-bottom: 2rem;
+    animation: fadeSlideIn 1s 0.3s ease both;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeSlideIn 1s 0.45s ease both; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: linear-gradient(135deg, var(--olive), var(--olive-dark));
+    color: #fff; padding: 14px 28px; border-radius: 50px;
+    font-weight: 800; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(151,183,107,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(151,183,107,0.5); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: transparent; color: var(--brown); padding: 13px 26px; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    border: 2px solid var(--brown-light);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: var(--brown-pale); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; animation: fadeSlideIn 1s 0.6s ease both; }
+  .stat { text-align: left; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--olive-dark); }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); font-weight: 600; margin-top: 2px; }
+
+  /* 3D HERO ANIMATION CANVAS */
+  .hero-visual { flex: 1; max-width: 580px; min-height: 440px; position: relative; z-index: 2; }
+  #hero3d { width: 100%; height: 480px; border-radius: 30px; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===================== SECTIONS ===================== */
+  section { padding: 90px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--olive-dark); font-weight: 800; font-size: 0.82rem;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .section-label::before { content:''; display:inline-block; width:28px; height:2.5px; background: var(--olive); border-radius: 2px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+    color: var(--brown-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--olive-dark); font-style: italic; }
+  .section-desc { color: var(--text-light); font-size: 1rem; line-height: 1.75; max-width: 640px; }
+  .text-center { text-align: center; }
+  .text-center .section-label { justify-content: center; }
+  .text-center .section-desc { margin: 0 auto; }
+
+  /* ===================== ABOUT ===================== */
+  #about { background: var(--warm-white); }
+  .about-inner { display: flex; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-visual { flex: 1; position: relative; }
+  .about-img-wrap {
+    border-radius: 30px; overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    background: linear-gradient(135deg, var(--olive-pale), var(--brown-pale));
+    min-height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .about-illustration {
+    width: 100%; height: 400px;
+  }
+  .about-badge-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: #fff; border-radius: 20px; padding: 16px 20px;
+    box-shadow: var(--shadow-card);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-badge-float .icon { font-size: 2rem; }
+  .about-badge-float strong { display: block; color: var(--olive-dark); font-size: 1.2rem; font-weight: 800; }
+  .about-badge-float span { font-size: 0.78rem; color: var(--text-light); }
+  .about-content { flex: 1; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .about-feat {
+    background: #fff; border-radius: 16px; padding: 18px;
+    display: flex; gap: 14px; align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(139,90,43,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .about-feat:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+  .about-feat .feat-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .about-feat h4 { font-size: 0.9rem; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+  .about-feat p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ===================== SERVICES ===================== */
+  #services { background: var(--cream); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem; max-width: 1200px; margin: 3rem auto 0;
+  }
+  .service-card {
+    background: #fff; border-radius: 24px; padding: 2rem 1.6rem;
+    box-shadow: var(--shadow-card);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(151,183,107,0.08), rgba(139,90,43,0.05));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { border-color: var(--olive); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(151,183,107,0.25); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 60px; height: 60px; border-radius: 18px;
+    background: var(--olive-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin-bottom: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+  .service-card h3 { font-size: 1rem; font-weight: 800; color: var(--brown); margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.84rem; color: var(--text-light); line-height: 1.6; }
+  .service-tag {
+    display: inline-block; margin-top: 1rem;
+    background: var(--olive-pale); color: var(--olive-dark);
+    padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+  }
+
+  /* ===================== GALLERY ===================== */
+  #gallery { background: var(--brown-pale); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 14px;
+    max-width: 1200px; margin: 3rem auto 0;
+    border-radius: 24px; overflow: hidden;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: #ddd;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(139,90,43,0.75), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: flex-end; padding: 1.2rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span { color: #fff; font-weight: 700; font-size: 0.88rem; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.88); align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox-inner { position: relative; max-width: 860px; width: 100%; }
+  .lightbox-inner img { width: 100%; border-radius: 20px; max-height: 80vh; object-fit: contain; }
+  .lightbox-close {
+    position: absolute; top: -14px; right: -14px;
+    background: #fff; border: none; width: 36px; height: 36px; border-radius: 50%;
+    font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* ===================== PRICING ===================== */
+  #pricing { background: var(--cream); }
+  .pricing-tabs {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+  .pricing-tab {
+    padding: 10px 22px; border-radius: 50px; border: 2px solid var(--olive-pale);
+    background: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    color: var(--text-mid); transition: all 0.2s;
+  }
+  .pricing-tab.active { background: var(--olive); color: #fff; border-color: var(--olive); }
+  .pricing-tab:hover:not(.active) { border-color: var(--olive); color: var(--olive-dark); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .pricing-card {
+    background: #fff; border-radius: 24px; padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 2px solid transparent;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .pricing-card.featured {
+    border-color: var(--olive);
+    background: linear-gradient(155deg, #fff 60%, var(--olive-pale));
+  }
+  .pricing-card.featured::after {
+    content: '⭐ Populer'; position: absolute; top: 16px; right: -28px;
+    background: var(--olive); color: #fff; font-size: 0.72rem; font-weight: 800;
+    padding: 5px 40px; transform: rotate(40deg); letter-spacing: 0.05em;
+  }
+  .pricing-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(151,183,107,0.2); border-color: var(--olive-light); }
+  .pricing-sessions {
+    font-size: 2.8rem; font-weight: 800; font-family: 'Playfair Display', serif;
+    color: var(--brown-dark);
+  }
+  .pricing-sessions span { font-size: 1rem; color: var(--text-light); font-family: 'Nunito', sans-serif; font-weight: 600; }
+  .pricing-service { font-weight: 700; color: var(--brown); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .pricing-price { font-size: 1.5rem; font-weight: 800; color: var(--olive-dark); margin: 0.5rem 0; }
+  .pricing-price small { font-size: 0.8rem; color: var(--text-light); font-weight: 500; }
+  .pricing-features { list-style: none; margin: 1.2rem 0; }
+  .pricing-features li { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text-mid); margin-bottom: 8px; }
+  .pricing-features li::before { content: '✓'; color: var(--olive); font-weight: 800; }
+  .btn-book {
+    width: 100%; padding: 12px; border-radius: 50px; border: 2px solid var(--olive);
+    background: transparent; color: var(--olive-dark); font-weight: 800; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .pricing-card.featured .btn-book { background: var(--olive); color: #fff; }
+  .btn-book:hover { background: var(--olive); color: #fff; }
+
+  /* pricing panel visibility */
+  .pricing-panel { display: none; }
+  .pricing-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+
+  /* ===================== TESTIMONIALS ===================== */
+  #testimonials { background: linear-gradient(135deg, var(--olive-pale) 0%, var(--warm-white) 100%); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0; }
+  .testi-card {
+    background: #fff; border-radius: 24px; padding: 2rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: #f5b942; font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 3px; }
+  .testi-text { font-size: 0.93rem; color: var(--text-mid); line-height: 1.75; font-style: italic; margin-bottom: 1.2rem; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--olive-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .testi-author strong { display: block; font-size: 0.9rem; color: var(--brown); }
+  .testi-author span { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ===================== ARTICLES ===================== */
+  #articles { background: var(--warm-white); }
+  .article-slider { position: relative; max-width: 900px; margin: 3rem auto 0; overflow: hidden; }
+  .article-slides { display: flex; transition: transform 0.5s ease; }
+  .article-slide {
+    min-width: 100%;
+    background: #fff; border-radius: 28px; padding: 0;
+    box-shadow: var(--shadow-card); overflow: hidden;
+    display: flex; gap: 0;
+  }
+  .article-slide-img {
+    width: 44%; background: var(--olive-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; min-height: 320px;
+  }
+  .article-slide-body { flex: 1; padding: 2.5rem 2rem; }
+  .article-category {
+    display: inline-block; background: var(--olive-pale); color: var(--olive-dark);
+    padding: 5px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 800;
+    margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .article-slide-body h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown-dark); margin-bottom: 0.8rem; line-height: 1.3; }
+  .article-slide-body p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; margin-bottom: 1.2rem; }
+  .article-read { color: var(--olive-dark); font-weight: 700; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .article-read:hover { color: var(--olive-dark); text-decoration: underline; }
+  .slider-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .slider-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--olive);
+    background: #fff; color: var(--olive-dark); font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .slider-btn:hover { background: var(--olive); color: #fff; }
+  .slider-dots { display: flex; gap: 8px; }
+  .slider-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--olive-pale); cursor: pointer; transition: background 0.2s;
+  }
+  .slider-dot.active { background: var(--olive); }
+
+  /* ===================== FAQ ===================== */
+  #faq { background: var(--brown-pale); }
+  .faq-list { max-width: 760px; margin: 3rem auto 0; }
+  .faq-item {
+    background: #fff; border-radius: 16px; margin-bottom: 12px;
+    overflow: hidden; box-shadow: 0 2px 12px rgba(139,90,43,0.07);
+  }
+  .faq-question {
+    width: 100%; background: none; border: none; padding: 1.2rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; text-align: left; font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: var(--brown);
+    transition: background 0.2s;
+  }
+  .faq-question:hover { background: var(--olive-pale); }
+  .faq-question .faq-icon {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--olive-pale); color: var(--olive-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: transform 0.3s, background 0.2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--olive); color: #fff; }
+  .faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 1.5rem; font-size: 0.88rem; color: var(--text-light); line-height: 1.75;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.5rem 1.2rem; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: linear-gradient(135deg, var(--brown-dark) 0%, #3d2010 100%);
+    color: rgba(255,255,255,0.85);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+  .footer-brand img { height: 50px; margin-bottom: 1rem; filter: brightness(2); }
+  .footer-brand p { font-size: 0.86rem; line-height: 1.7; opacity: 0.75; margin-bottom: 1.2rem; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1rem; color: #fff; transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--olive); }
+  .footer-col h4 { font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--olive-light); }
+  .footer-contact-item { display: flex; gap: 10px; margin-bottom: 12px; }
+  .footer-contact-item .ci { font-size: 1.1rem; flex-shrink: 0; opacity: 0.8; }
+  .footer-contact-item span { font-size: 0.84rem; opacity: 0.75; line-height: 1.5; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem; opacity: 0.55;
+  }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===================== WA FLOAT BUTTON ===================== */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 6px 40px rgba(37,211,102,0.75), 0 0 0 10px rgba(37,211,102,0.12); }
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { width: 100%; }
+    #hero3d { height: 340px; }
+    .about-inner { flex-direction: column; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-mobile { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 998; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { font-size: 1.4rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+    .article-slide { flex-direction: column; }
+    .article-slide-img { width: 100%; min-height: 160px; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 4%; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background icons -->
+<div class="float-icon">🌟</div>
+<div class="float-icon">🎈</div>
+<div class="float-icon">🌱</div>
+<div class="float-icon">🎨</div>
+<div class="float-icon">🦋</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="https://i.postimg.cc/nzdDHMbr/Whats-App-Image-2026-06-04-at-11-20-32-PM-1-removebg-preview.png" alt="Klinik Ruang Anak Logo">
+    
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#gallery">Fasilitas</a></li>
+    <li><a href="#pricing">Biaya</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://wa.me/6281991960660" target="_blank" class="nav-cta">📞 Konsultasi</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#about" onclick="toggleMenu()">Tentang</a>
+  <a href="#services" onclick="toggleMenu()">Layanan</a>
+  <a href="#gallery" onclick="toggleMenu()">Fasilitas</a>
+  <a href="#pricing" onclick="toggleMenu()">Biaya</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="https://wa.me/6281991960660" target="_blank" class="btn-primary">📞 Konsultasi</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🏥 Klinik Rehabilitasi Anak Terpercaya</div>
+      <h1 class="hero-title">
+        Setiap Anak Butuh<br><em>Ruang Untuk Tumbuh</em>
+      </h1>
+      <p class="hero-sub">
+        Kami hadir dengan pendekatan rehabilitasi medis yang hangat, ilmiah, dan penuh kasih sayang. Mendampingi tumbuh kembang si kecil dengan terapi terbaik oleh tenaga profesional berpengalaman.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20Klinik%20Ruang%20Anak" target="_blank" class="btn-primary">
+          💬 Daftar via WhatsApp
+        </a>
+        <a href="#services" class="btn-secondary">
+          ✨ Lihat Layanan
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Anak Ditangani</div></div>
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Jenis Terapi</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Terapis Ahli</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="hero3d"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <svg class="about-illustration" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#eef5e4"/>
+              <stop offset="100%" stop-color="#f9f0e6"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="400" fill="url(#bg)" rx="20"/>
+          <!-- Ground -->
+          <ellipse cx="240" cy="340" rx="160" ry="22" fill="#c8dda3" opacity="0.5"/>
+          <!-- Main character body -->
+          <circle cx="240" cy="200" r="90" fill="#f5c89a"/>
+          <!-- Doctor coat -->
+          <rect x="180" y="240" width="120" height="100" rx="18" fill="#fff"/>
+          <rect x="196" y="248" width="18" height="50" rx="6" fill="#97B76B" opacity="0.5"/>
+          <rect x="266" y="248" width="18" height="50" rx="6" fill="#97B76B" opacity="0.5"/>
+          <!-- Stethoscope -->
+          <path d="M220 280 Q210 310 220 330 Q230 340 245 335 Q260 330 260 315" fill="none" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="245" cy="336" r="8" fill="#8B5A2B"/>
+          <!-- Head -->
+          <ellipse cx="240" cy="185" rx="52" ry="54" fill="#fcd9a8"/>
+          <!-- Hair -->
+          <ellipse cx="240" cy="142" rx="50" ry="22" fill="#8B5A2B"/>
+          <ellipse cx="200" cy="158" rx="18" ry="30" fill="#8B5A2B"/>
+          <ellipse cx="280" cy="158" rx="18" ry="30" fill="#8B5A2B"/>
+          <!-- Eyes -->
+          <ellipse cx="222" cy="186" rx="10" ry="11" fill="#fff"/>
+          <ellipse cx="258" cy="186" rx="10" ry="11" fill="#fff"/>
+          <ellipse cx="224" cy="188" rx="6" ry="6" fill="#3d2010"/>
+          <ellipse cx="260" cy="188" rx="6" ry="6" fill="#3d2010"/>
+          <circle cx="226" cy="186" r="2" fill="#fff"/>
+          <circle cx="262" cy="186" r="2" fill="#fff"/>
+          <!-- Smile -->
+          <path d="M225 205 Q240 218 255 205" fill="none" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/>
+          <!-- Cheeks -->
+          <ellipse cx="210" cy="202" rx="12" ry="8" fill="#f5a078" opacity="0.5"/>
+          <ellipse cx="270" cy="202" rx="12" ry="8" fill="#f5a078" opacity="0.5"/>
+          <!-- Arms -->
+          <path d="M188 260 Q162 285 155 300" fill="none" stroke="#fcd9a8" stroke-width="22" stroke-linecap="round"/>
+          <path d="M292 260 Q318 285 325 300" fill="none" stroke="#fcd9a8" stroke-width="22" stroke-linecap="round"/>
+          <!-- Hands holding clipboard -->
+          <ellipse cx="155" cy="308" rx="16" ry="16" fill="#fcd9a8"/>
+          <!-- Clipboard -->
+          <rect x="130" y="295" width="90" height="70" rx="8" fill="#fff" stroke="#97B76B" stroke-width="2"/>
+          <rect x="138" y="308" width="50" height="5" rx="2" fill="#97B76B" opacity="0.5"/>
+          <rect x="138" y="320" width="40" height="4" rx="2" fill="#c5c5c5"/>
+          <rect x="138" y="330" width="46" height="4" rx="2" fill="#c5c5c5"/>
+          <!-- Right hand with toy -->
+          <ellipse cx="325" cy="308" rx="16" ry="16" fill="#fcd9a8"/>
+          <rect x="318" cy="285" width="28" height="28" rx="8" fill="#97B76B" transform="rotate(-10 330 295)"/>
+          <!-- Floating elements -->
+          <text x="100" y="130" font-size="24" opacity="0.6" style="animation: float1 3s ease-in-out infinite">⭐</text>
+          <text x="350" y="110" font-size="20" opacity="0.6">🌟</text>
+          <text x="80" y="220" font-size="18" opacity="0.5">💛</text>
+          <text x="370" y="200" font-size="18" opacity="0.5">🎈</text>
+          <text x="380" y="300" font-size="16" opacity="0.4">✨</text>
+        </svg>
+        <!-- <div class="about-badge-float">
+          <div class="icon">🏆</div>
+          <div>
+            <strong>Bersertifikat</strong>
+            <span>Tenaga Medis Profesional</span>
+          </div>
+        </div> -->
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-label">Tentang Kami</div>
+      <h2 class="section-title">Rehabilitasi Medis <em>Berbasis Bukti</em> untuk Si Kecil</h2>
+      <p class="section-desc">
+        Klinik Ruang Anak adalah pusat rehabilitasi medis anak yang menghadirkan pendekatan holistik dan berbasis bukti ilmiah. Kami percaya bahwa setiap anak memiliki potensi yang luar biasa, dan tugas kami adalah menciptakan ruang yang aman, stimulatif, dan penuh kasih untuk mendukung perkembangan optimal mereka.
+      </p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="feat-icon">👨‍⚕️</div>
+          <div><h4>Tim Multidisiplin</h4><p>Terapis, dokter, dan psikolog anak bekerja sama dalam satu tim terintegrasi.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🔬</div>
+          <div><h4>Berbasis Bukti Ilmiah</h4><p>Setiap terapi dirancang berdasarkan penelitian dan standar medis terkini.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">💚</div>
+          <div><h4>Pendekatan Humanis</h4><p>Kami memperlakukan setiap anak dan keluarga dengan empati dan penuh perhatian.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">📊</div>
+          <div><h4>Evaluasi Berkala</h4><p>Perkembangan anak dipantau dan dievaluasi secara rutin bersama orang tua.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">Layanan Kami</div>
+      <h2 class="section-title">Program Terapi <em>Komprehensif</em></h2>
+      <p class="section-desc">Rangkaian layanan rehabilitasi yang dirancang khusus untuk mendukung tumbuh kembang anak secara menyeluruh.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🧩</div>
+        <h3>Sensori Integrasi</h3>
+        <p>Membantu anak memproses dan merespons informasi sensorik dengan lebih baik melalui aktivitas terapeutik yang terstruktur dan menyenangkan.</p>
+        <span class="service-tag">Sensorik</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖐️</div>
+        <h3>Okupasi Terapi</h3>
+        <p>Meningkatkan kemampuan aktivitas sehari-hari, koordinasi motorik halus, serta kesiapan belajar dan kemandirian anak.</p>
+        <span class="service-tag">Motorik</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🗣️</div>
+        <h3>Terapi Wicara</h3>
+        <p>Mengembangkan kemampuan komunikasi, bahasa, dan berbicara anak dengan pendekatan bermain yang interaktif dan efektif.</p>
+        <span class="service-tag">Komunikasi</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏃</div>
+        <h3>Fisioterapi</h3>
+        <p>Meningkatkan kemampuan motorik kasar, keseimbangan, dan kekuatan tubuh anak melalui latihan fisik yang terprogram.</p>
+        <span class="service-tag">Fisik</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌈</div>
+        <h3>Snoezelen</h3>
+        <p>Ruangan terapi multisensori yang memberikan stimulasi visual, auditory, dan taktil untuk relaksasi dan peningkatan fokus anak.</p>
+        <span class="service-tag">Multisensori</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">Fasilitas</div>
+      <h2 class="section-title">Ruang yang <em>Nyaman & Stimulatif</em></h2>
+      <p class="section-desc">Setiap sudut klinik kami dirancang untuk memberikan pengalaman terapi yang menyenangkan dan optimal bagi anak.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/DZFVPdZw/2.png','Sensori Integrasi')">
+        <img src="https://i.postimg.cc/DZFVPdZw/2.png" alt="Sensori Integrasi">
+        <div class="gallery-overlay"><span>🧩 Sensori Integrasi</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/nhjtFhg7/3.png','Ruang Sensori Integrasi')">
+        <img src="https://i.postimg.cc/nhjtFhg7/3.png" alt="Sensori Integrasi Room">
+        <div class="gallery-overlay"><span>🏠 Ruang Sensori Integrasi</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/Z5Bhb52n/4.png','Ruang Konsultasi 1')">
+        <img src="https://i.postimg.cc/Z5Bhb52n/4.png" alt="Consultation Room 1">
+        <div class="gallery-overlay"><span>🩺 Ruang Konsultasi 1</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/bwDjywMW/5.png','Ruang Terapi Wicara')">
+        <img src="https://i.postimg.cc/bwDjywMW/5.png" alt="Terapi Wicara Room">
+        <div class="gallery-overlay"><span>🗣️ Ruang Terapi Wicara</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/jSwrxSmx/6.png','Gym Room')">
+        <img src="https://i.postimg.cc/jSwrxSmx/6.png" alt="Gym Room">
+        <div class="gallery-overlay"><span>🏃 Gym Room</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/VNXQtHz3/7.png','Ruang Konsultasi 2')">
+        <img src="https://i.postimg.cc/VNXQtHz3/7.png" alt="Consultation Room 2">
+        <div class="gallery-overlay"><span>🩺 Ruang Konsultasi 2</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://i.postimg.cc/3R7MFCRw/8.png','Ruang Snoezelen')">
+        <img src="https://i.postimg.cc/3R7MFCRw/8.png" alt="Snoezelen Room">
+        <div class="gallery-overlay"><span>🌈 Ruang Snoezelen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">Biaya Terapi</div>
+      <h2 class="section-title">Investasi Terbaik untuk <em>Tumbuh Kembang</em> Anak</h2>
+      <p class="section-desc">Paket terapi yang fleksibel dan terjangkau untuk mendukung perkembangan optimal si kecil.</p>
+    </div>
+    <div class="pricing-tabs reveal">
+      <button class="pricing-tab active" onclick="switchPricing('si')">Sensori Integrasi</button>
+      <button class="pricing-tab" onclick="switchPricing('ot')">Okupasi Terapi</button>
+      <button class="pricing-tab" onclick="switchPricing('tw')">Terapi Wicara</button>
+      <button class="pricing-tab" onclick="switchPricing('ft')">Fisioterapi</button>
+      <button class="pricing-tab" onclick="switchPricing('sn')">Snoezelen</button>
+    </div>
+
+    <!-- Sensori Integrasi -->
+    <div id="pricing-si" class="pricing-panel active">
+      <div class="pricing-card reveal">
+        <div class="pricing-sessions">1 <span>sesi</span></div>
+        <div class="pricing-service">Sensori Integrasi</div>
+        <div class="pricing-price">Rp 350.000 <small>/sesi</small></div>
+        <ul class="pricing-features">
+          <li>1x sesi terapi (60 menit)</li><li>Asesmen singkat</li><li>Laporan perkembangan</li>
+        </ul>
+        <a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20daftar%20paket%201%20sesi%20Sensori%20Integrasi" target="_blank" class="btn-book">Daftar Sekarang</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-sessions">4 <span>sesi</span></div>
+        <div class="pricing-service">Sensori Integrasi</div>
+        <div class="pricing-price">Rp 1.300.000 <small>/paket</small></div>
+        <ul class="pricing-features">
+          <li>4x sesi terapi (60 menit)</li><li>Evaluasi tengah paket</li><li>Laporan perkembangan detail</li><li>Konsultasi orang tua</li>
+        </ul>
+        <a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20daftar%20paket%204%20sesi%20Sensori%20Integrasi" target="_blank" class="btn-book">Daftar Sekarang</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-sessions">8 <span>sesi</span></div>
+        <div class="pricing-service">Sensori Integrasi</div>
+        <div class="pricing-price">Rp 2.500.000 <small>/paket</small></div>
+        <ul class="pricing-features">
+          <li>8x sesi terapi (60 menit)</li><li>Evaluasi komprehensif</li><li>Program latihan rumah</li><li>Konsultasi rutin</li>
+        </ul>
+        <a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20daftar%20paket%208%20sesi%20Sensori%20Integrasi" target="_blank" class="btn-book">Daftar Sekarang</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-sessions">16 <span>sesi</span></div>
+        <div class="pricing-service">Sensori Integrasi</div>
+        <div class="pricing-price">Rp 4.800.000 <small>/paket</small></div>
+        <ul class="pricing-features">
+          <li>16x sesi terapi (60 menit)</li><li>Evaluasi menyeluruh</li><li>Program individual (IEP)</li><li>Konsultasi keluarga</li>
+        </ul>
+        <a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20daftar%20paket%2016%20sesi%20Sensori%20Integrasi" target="_blank" class="btn-book">Daftar Sekarang</a>
+      </div>
+    </div>
+
+    <!-- Okupasi Terapi -->
+    <div id="pricing-ot" class="pricing-panel">
+      <div class="pricing-card reveal"><div class="pricing-sessions">1 <span>sesi</span></div><div class="pricing-service">Okupasi Terapi</div><div class="pricing-price">Rp 300.000 <small>/sesi</small></div><ul class="pricing-features"><li>1x sesi terapi (60 menit)</li><li>Asesmen singkat</li><li>Laporan perkembangan</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card featured reveal"><div class="pricing-sessions">4 <span>sesi</span></div><div class="pricing-service">Okupasi Terapi</div><div class="pricing-price">Rp 1.100.000 <small>/paket</small></div><ul class="pricing-features"><li>4x sesi terapi</li><li>Evaluasi tengah paket</li><li>Laporan detail</li><li>Konsultasi orang tua</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">8 <span>sesi</span></div><div class="pricing-service">Okupasi Terapi</div><div class="pricing-price">Rp 2.100.000 <small>/paket</small></div><ul class="pricing-features"><li>8x sesi terapi</li><li>Evaluasi komprehensif</li><li>Program latihan rumah</li><li>Konsultasi rutin</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">16 <span>sesi</span></div><div class="pricing-service">Okupasi Terapi</div><div class="pricing-price">Rp 4.000.000 <small>/paket</small></div><ul class="pricing-features"><li>16x sesi terapi</li><li>Evaluasi menyeluruh</li><li>Program individual (IEP)</li><li>Konsultasi keluarga</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+    </div>
+
+    <!-- Terapi Wicara -->
+    <div id="pricing-tw" class="pricing-panel">
+      <div class="pricing-card reveal"><div class="pricing-sessions">1 <span>sesi</span></div><div class="pricing-service">Terapi Wicara</div><div class="pricing-price">Rp 300.000 <small>/sesi</small></div><ul class="pricing-features"><li>1x sesi terapi (60 menit)</li><li>Asesmen bahasa</li><li>Laporan perkembangan</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card featured reveal"><div class="pricing-sessions">4 <span>sesi</span></div><div class="pricing-service">Terapi Wicara</div><div class="pricing-price">Rp 1.100.000 <small>/paket</small></div><ul class="pricing-features"><li>4x sesi terapi</li><li>Evaluasi komunikasi</li><li>Laporan detail</li><li>Konsultasi orang tua</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">8 <span>sesi</span></div><div class="pricing-service">Terapi Wicara</div><div class="pricing-price">Rp 2.100.000 <small>/paket</small></div><ul class="pricing-features"><li>8x sesi terapi</li><li>Evaluasi komprehensif</li><li>Panduan stimulasi rumah</li><li>Konsultasi rutin</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">16 <span>sesi</span></div><div class="pricing-service">Terapi Wicara</div><div class="pricing-price">Rp 4.000.000 <small>/paket</small></div><ul class="pricing-features"><li>16x sesi terapi</li><li>Evaluasi menyeluruh</li><li>Program individual</li><li>Konsultasi keluarga</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+    </div>
+
+    <!-- Fisioterapi -->
+    <div id="pricing-ft" class="pricing-panel">
+      <div class="pricing-card reveal"><div class="pricing-sessions">1 <span>sesi</span></div><div class="pricing-service">Fisioterapi</div><div class="pricing-price">Rp 280.000 <small>/sesi</small></div><ul class="pricing-features"><li>1x sesi terapi (60 menit)</li><li>Asesmen fisik</li><li>Laporan perkembangan</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card featured reveal"><div class="pricing-sessions">4 <span>sesi</span></div><div class="pricing-service">Fisioterapi</div><div class="pricing-price">Rp 1.000.000 <small>/paket</small></div><ul class="pricing-features"><li>4x sesi terapi</li><li>Evaluasi gerak</li><li>Laporan detail</li><li>Konsultasi orang tua</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">8 <span>sesi</span></div><div class="pricing-service">Fisioterapi</div><div class="pricing-price">Rp 2.000.000 <small>/paket</small></div><ul class="pricing-features"><li>8x sesi terapi</li><li>Evaluasi komprehensif</li><li>Latihan mandiri di rumah</li><li>Konsultasi rutin</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">16 <span>sesi</span></div><div class="pricing-service">Fisioterapi</div><div class="pricing-price">Rp 3.800.000 <small>/paket</small></div><ul class="pricing-features"><li>16x sesi terapi</li><li>Evaluasi menyeluruh</li><li>Program individual</li><li>Konsultasi keluarga</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+    </div>
+
+    <!-- Snoezelen -->
+    <div id="pricing-sn" class="pricing-panel">
+      <div class="pricing-card reveal"><div class="pricing-sessions">1 <span>sesi</span></div><div class="pricing-service">Snoezelen</div><div class="pricing-price">Rp 200.000 <small>/sesi</small></div><ul class="pricing-features"><li>1x sesi (45 menit)</li><li>Pendampingan terapis</li><li>Laporan sesi</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card featured reveal"><div class="pricing-sessions">4 <span>sesi</span></div><div class="pricing-service">Snoezelen</div><div class="pricing-price">Rp 750.000 <small>/paket</small></div><ul class="pricing-features"><li>4x sesi Snoezelen</li><li>Evaluasi respons sensorik</li><li>Laporan detail</li><li>Panduan orang tua</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">8 <span>sesi</span></div><div class="pricing-service">Snoezelen</div><div class="pricing-price">Rp 1.400.000 <small>/paket</small></div><ul class="pricing-features"><li>8x sesi Snoezelen</li><li>Evaluasi komprehensif</li><li>Program relaksasi rumah</li><li>Konsultasi rutin</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+      <div class="pricing-card reveal"><div class="pricing-sessions">16 <span>sesi</span></div><div class="pricing-service">Snoezelen</div><div class="pricing-price">Rp 2.600.000 <small>/paket</small></div><ul class="pricing-features"><li>16x sesi Snoezelen</li><li>Evaluasi menyeluruh</li><li>Program individual</li><li>Konsultasi keluarga</li></ul><a href="https://wa.me/6281991960660" target="_blank" class="btn-book">Daftar Sekarang</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">Testimoni</div>
+      <h2 class="section-title">Cerita <em>Bahagia</em> dari Orang Tua</h2>
+      <p class="section-desc">Kepercayaan keluarga adalah motivasi terbesar kami untuk terus memberikan yang terbaik.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Setelah 3 bulan terapi sensori integrasi di Klinik Ruang Anak, perkembangan anak saya sangat luar biasa! Dia yang tadinya sangat sensitif terhadap sentuhan kini jauh lebih kooperatif dan ceria. Terima kasih tim terapis yang sabar dan profesional!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div><strong>Ibu Ratna Dewi</strong><span>Ibu dari Arya (5 tahun)</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Terapi wicara di sini benar-benar ajaib! Anak saya yang dulu hampir tidak mau berbicara, sekarang sudah bisa bercerita panjang lebar. Para terapisnya sangat menyayangi anak-anak dan tahu cara membuat sesi terapi menjadi menyenangkan."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩‍🦱</div>
+          <div><strong>Ibu Sari Wulandari</strong><span>Ibu dari Bima (4 tahun)</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Klinik yang sangat recommended untuk orang tua yang anaknya butuh terapi! Fasilitasnya lengkap, bersih, dan ramah anak. Yang paling saya suka adalah laporan perkembangan yang detail sehingga kami bisa ikut aktif membantu anak di rumah."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨‍👩‍👦</div>
+          <div><strong>Keluarga Bapak Andri</strong><span>Orang tua dari Keenan (6 tahun)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARTICLES ===== -->
+<section id="articles">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">Artikel & Edukasi</div>
+      <h2 class="section-title">Wawasan untuk <em>Orang Tua</em></h2>
+      <p class="section-desc">Temukan informasi bermanfaat tentang terapi, sensorik, dan tumbuh kembang anak.</p>
+    </div>
+    <div class="article-slider reveal">
+      <div class="article-slides" id="articleSlides">
+        <!-- Slide 1 -->
+        <div class="article-slide">
+          <div class="article-slide-img">🧠</div>
+          <div class="article-slide-body">
+            <span class="article-category">Terapi</span>
+            <h3>Mengenal Berbagai Jenis Terapi Anak dan Manfaatnya</h3>
+            <p>Terapi pada anak bukan hanya untuk anak berkebutuhan khusus. Setiap anak yang mengalami hambatan dalam perkembangan, baik motorik, kognitif, maupun sosial, dapat memperoleh manfaat besar dari intervensi terapi yang tepat dan terstruktur sejak dini. Kenali jenis-jenis terapi yang tersedia dan bagaimana masing-masing dapat membantu si kecil mencapai potensi terbaiknya.</p>
+            <a href="https://wa.me/6281991960660" target="_blank" class="article-read">Konsultasikan dengan kami →</a>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="article-slide">
+          <div class="article-slide-img">🌟</div>
+          <div class="article-slide-body">
+            <span class="article-category">Sensorik</span>
+            <h3>Apa Itu Gangguan Pemrosesan Sensorik pada Anak?</h3>
+            <p>Gangguan pemrosesan sensorik (Sensory Processing Disorder) adalah kondisi di mana otak anak kesulitan mengolah informasi yang diterima dari indera seperti sentuhan, suara, dan gerakan. Tanda-tandanya bisa berupa anak yang terlalu sensitif terhadap suara keras, menolak tekstur makanan tertentu, atau justru mencari stimulasi sensorik yang berlebihan.</p>
+            <a href="https://wa.me/6281991960660" target="_blank" class="article-read">Pelajari lebih lanjut →</a>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="article-slide">
+          <div class="article-slide-img">🌱</div>
+          <div class="article-slide-body">
+            <span class="article-category">Tumbuh Kembang Anak</span>
+            <h3>Milestone Tumbuh Kembang Anak yang Perlu Diketahui Orang Tua</h3>
+            <p>Tumbuh kembang anak meliputi perkembangan fisik, kognitif, bahasa, sosial, dan emosional. Setiap anak memiliki ritme perkembangannya sendiri, namun ada tonggak-tonggak penting yang sebaiknya diperhatikan orang tua. Deteksi dini hambatan perkembangan adalah kunci keberhasilan intervensi yang efektif untuk masa depan anak yang lebih cerah.</p>
+            <a href="https://wa.me/6281991960660" target="_blank" class="article-read">Cek perkembangan anak →</a>
+          </div>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-btn" onclick="prevSlide()">←</button>
+        <div class="slider-dots" id="sliderDots">
+          <div class="slider-dot active" onclick="goSlide(0)"></div>
+          <div class="slider-dot" onclick="goSlide(1)"></div>
+          <div class="slider-dot" onclick="goSlide(2)"></div>
+        </div>
+        <button class="slider-btn" onclick="nextSlide()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Pertanyaan yang <em>Sering Ditanyakan</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Berapa usia anak yang bisa menerima terapi di klinik ini?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Klinik Ruang Anak menerima pasien anak mulai dari usia 6 bulan hingga 12 tahun. Program terapi kami dirancang khusus sesuai tahap perkembangan dan kebutuhan masing-masing anak.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah perlu ada rujukan dokter untuk memulai terapi?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Rujukan dokter tidak wajib, namun sangat disarankan. Orang tua dapat langsung menghubungi kami untuk konsultasi awal. Tim kami akan melakukan asesmen menyeluruh sebelum merancang program terapi yang tepat untuk anak Anda.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Berapa lama durasi setiap sesi terapi?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Setiap sesi terapi berlangsung selama 45–60 menit tergantung jenis terapi dan kondisi anak. Sesi Snoezelen biasanya 45 menit, sementara terapi lainnya umumnya 60 menit. Durasi dapat disesuaikan berdasarkan rekomendasi terapis.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah orang tua boleh mendampingi selama sesi terapi?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Kebijakan pendampingan orang tua tergantung pada jenis terapi dan rekomendasi terapis. Beberapa sesi memperbolehkan orang tua untuk hadir dan mengamati, sementara sesi lain lebih efektif dilakukan tanpa orang tua agar anak dapat lebih fokus. Terapis kami akan menjelaskan detailnya saat asesmen awal.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Berapa lama biasanya anak menjalani program terapi?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Lama program terapi sangat bergantung pada kondisi, usia, dan tujuan terapi masing-masing anak. Umumnya, kemajuan signifikan dapat terlihat setelah 8–16 sesi. Terapis kami akan melakukan evaluasi berkala dan memberikan rekomendasi berdasarkan perkembangan anak.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah tersedia layanan home visit?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Ya, kami menyediakan layanan home visit untuk keluarga yang membutuhkan dengan biaya tambahan. Silakan hubungi kami melalui WhatsApp untuk informasi lebih lanjut mengenai ketersediaan dan biaya layanan home visit di wilayah Anda.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://i.postimg.cc/nzdDHMbr/Whats-App-Image-2026-06-04-at-11-20-32-PM-1-removebg-preview.png" alt="Logo">
+      <p>Pusat rehabilitasi medis anak yang menghadirkan pendekatan holistik berbasis bukti ilmiah. Mendampingi setiap anak untuk tumbuh dan berkembang sesuai potensi terbaiknya.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+        <a class="social-btn" href="https://wa.me/6281991960660" target="_blank" aria-label="WhatsApp">💬</a>
+        <a class="social-btn" href="tel:02127844919" aria-label="Phone">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#services">Sensori Integrasi</a></li>
+        <li><a href="#services">Okupasi Terapi</a></li>
+        <li><a href="#services">Terapi Wicara</a></li>
+        <li><a href="#services">Fisioterapi</a></li>
+        <li><a href="#services">Snoezelen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <div class="footer-contact-item">
+        <span class="ci">📍</span>
+        <span>Jl. Tebet Raya No. 17, Jakarta Selatan</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="ci">📞</span>
+        <span>(021) 27844919</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="ci">💬</span>
+        <span>+62 819 9196 0660</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="ci">🕐</span>
+        <span>Senin–Sabtu: 08.00 – 17.00</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Klinik Ruang Anak. Hak cipta dilindungi.</span>
+    <span>Dibuat dengan 💚 untuk tumbuh kembang anak Indonesia</span>
+  </div>
+</footer>
+
+<!-- WA Float -->
+<a href="https://wa.me/6281991960660?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20Klinik%20Ruang%20Anak" target="_blank" class="wa-float" aria-label="WhatsApp">💬</a>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ---- MOBILE MENU ---- */
+function toggleMenu() {
+  document.getElementById('navMobile').classList.toggle('open');
+}
+
+/* ---- PRICING TABS ---- */
+function switchPricing(id) {
+  document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pricing-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ---- GALLERY LIGHTBOX ---- */
+function openLightbox(src, alt) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxImg').alt = alt;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+/* ---- ARTICLE SLIDER ---- */
+let currentSlide = 0;
+const totalSlides = 3;
+function updateSlider() {
+  document.getElementById('articleSlides').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+function nextSlide() { currentSlide = (currentSlide + 1) % totalSlides; updateSlider(); }
+function prevSlide() { currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateSlider(); }
+function goSlide(i) { currentSlide = i; updateSlider(); }
+setInterval(nextSlide, 6000);
+
+/* ---- FAQ ACCORDION ---- */
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ---- SCROLL REVEAL ---- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---- HERO 3D CANVAS ANIMATION ---- */
+(function() {
+  const canvas = document.getElementById('hero3d');
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+
+  function resize() {
+    const parent = canvas.parentElement;
+    W = canvas.width = parent.offsetWidth;
+    H = canvas.height = parent.offsetHeight || 480;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Particles
+  const particles = [];
+  const PARTICLE_ICONS = ['⭐','💛','🔤','🔢','🧩','✨','💚','🌟','🎈','💫'];
+  class Particle {
+    constructor(x, y) {
+      this.x = x + (Math.random() - 0.5) * 60;
+      this.y = y;
+      this.vy = -1.2 - Math.random() * 1.8;
+      this.vx = (Math.random() - 0.5) * 1.2;
+      this.alpha = 1;
+      this.scale = 0.6 + Math.random() * 0.8;
+      this.icon = PARTICLE_ICONS[Math.floor(Math.random() * PARTICLE_ICONS.length)];
+      this.life = 0;
+      this.maxLife = 80 + Math.random() * 60;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.012;
+      this.life++;
+      this.alpha = 1 - (this.life / this.maxLife);
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.alpha);
+      ctx.font = `${this.scale * 22}px serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(this.icon, this.x, this.y);
+      ctx.restore();
+    }
+    isDead() { return this.life >= this.maxLife; }
+  }
+
+  let lastBlock = 0;
+  const blocks = [];
+  const blockColors = ['#97B76B','#8B5A2B','#f5c89a','#c48b55','#b8d08a','#fcd9a8','#7a9a52'];
+
+  function drawScene() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Sky gradient
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0, '#eef5e4');
+    skyGrad.addColorStop(1, '#f9f0e6');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Rainbow arc (faint)
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    const rainbowColors = ['#ff6b6b','#ff9f43','#ffd32a','#0be881','#0fbcf9','#7d5fff'];
+    const cx = W * 0.75, cy = H * 0.85, baseR = W * 0.45;
+    for (let i = 0; i < rainbowColors.length; i++) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR - i * 13, Math.PI, 0, false);
+      ctx.strokeStyle = rainbowColors[i];
+      ctx.lineWidth = 11;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Clouds
+    function drawCloud(x, y, s, a) {
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = 'rgba(151,183,107,0.2)'; ctx.shadowBlur = 18;
+      const puffs = [{dx:0,dy:0,r:s*22},{dx:s*24,dy:0,r:s*17},{dx:-s*22,dy:0,r:s*16},{dx:s*10,dy:-s*13,r:s*17},{dx:-s*8,dy:-s*10,r:s*14}];
+      puffs.forEach(p => { ctx.beginPath(); ctx.arc(x+p.dx, y+p.dy, p.r, 0, Math.PI*2); ctx.fill(); });
+      ctx.restore();
+    }
+    drawCloud(W*0.12 + Math.sin(t*0.3)*8, H*0.12 + Math.sin(t*0.2)*4, 1.1, 0.65);
+    drawCloud(W*0.78 + Math.cos(t*0.25)*10, H*0.09 + Math.cos(t*0.18)*5, 0.9, 0.55);
+    drawCloud(W*0.45 + Math.sin(t*0.22)*6, H*0.18 + Math.sin(t*0.15)*3, 0.7, 0.4);
+
+    // Floating platform
+    const platX = W * 0.5;
+    const platY = H * 0.72 + Math.sin(t * 0.7) * 10;
+    const platW = 210, platH = 36;
+
+    // Platform shadow
+    ctx.save();
+    ctx.globalAlpha = 0.13 + 0.04 * Math.sin(t * 0.7);
+    ctx.beginPath();
+    ctx.ellipse(platX, platY + platH * 0.5 + 18, platW * 0.5, 16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#8B5A2B';
+    ctx.fill();
+    ctx.restore();
+
+    // Platform body
+    const pGrad = ctx.createLinearGradient(platX - platW/2, platY, platX + platW/2, platY + platH);
+    pGrad.addColorStop(0, '#c8dda3');
+    pGrad.addColorStop(1, '#97B76B');
+    ctx.beginPath();
+    ctx.ellipse(platX, platY + platH * 0.3, platW * 0.5, platH * 0.55, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pGrad;
+    ctx.shadowColor = 'rgba(151,183,107,0.35)'; ctx.shadowBlur = 22;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Tower of blocks
+    const towerBase = platY - 8 + Math.sin(t * 0.7) * 10;
+    const towerX = platX - 10;
+    if (t > 30 && blocks.length < 5) {
+      if (t - lastBlock > 55) {
+        blocks.push({ color: blockColors[blocks.length % blockColors.length], bounce: 0 });
+        lastBlock = t;
+        for (let i = 0; i < 8; i++) particles.push(new Particle(towerX, towerBase - blocks.length * 30));
+      }
+    }
+    blocks.forEach((b, i) => {
+      const bx = towerX - 18 + (i % 2) * 6;
+      const by = towerBase - i * 30 - 24;
+      const bounce = Math.sin(t * 1.2 + i) * 1.5;
+      ctx.save();
+      ctx.beginPath();
+      roundRect(ctx, bx, by + bounce, 36, 28, 7);
+      ctx.fillStyle = b.color;
+      ctx.shadowColor = 'rgba(0,0,0,0.12)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Block highlight
+      ctx.beginPath(); roundRect(ctx, bx+4, by+bounce+3, 28, 8, 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fill();
+      ctx.restore();
+    });
+
+    // Placing block (animated)
+    if (blocks.length < 5) {
+      const progress = Math.min(1, (t - lastBlock) / 30);
+      const bx = towerX - 18 + (blocks.length % 2) * 6;
+      const by0 = towerBase - blocks.length * 30 - 80;
+      const by1 = towerBase - blocks.length * 30 - 24;
+      const by = by0 + (by1 - by0) * progress;
+      ctx.save();
+      ctx.globalAlpha = 0.7 + 0.3 * progress;
+      ctx.beginPath(); roundRect(ctx, bx, by, 36, 28, 7);
+      ctx.fillStyle = blockColors[blocks.length % blockColors.length];
+      ctx.shadowColor = 'rgba(0,0,0,0.1)'; ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // CHILD CHARACTER
+    const cY = platY - 14 + Math.sin(t * 0.7) * 10;
+    const cX = platX + 38;
+    drawChild(ctx, cX, cY, t);
+
+    // Particles
+    particles.forEach(p => { p.update(); p.draw(); });
+    for (let i = particles.length - 1; i >= 0; i--) { if (particles[i].isDead()) particles.splice(i, 1); }
+    // Occasional random particles
+    if (Math.random() < 0.04 && particles.length < 40) {
+      particles.push(new Particle(towerX + (Math.random()-0.5)*80, towerBase - Math.random()*100));
+    }
+
+    t += 0.6;
+    if (t > 360) { t = 0; blocks.length = 0; lastBlock = 0; }
+    requestAnimationFrame(drawScene);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawChild(ctx, x, y, t) {
+    const laugh = Math.sin(t * 0.8) > 0.7;
+    const look = Math.floor(t / 90) % 3;
+    const bodyBob = Math.sin(t * 0.7) * 2;
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Shadow
+    ctx.save();
+    ctx.globalAlpha = 0.10;
+    ctx.beginPath();
+    ctx.ellipse(0, 58, 28, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#8B5A2B'; ctx.fill();
+    ctx.restore();
+
+    // Legs
+    ctx.save();
+    ctx.fillStyle = '#8B5A2B';
+    ctx.beginPath(); ctx.ellipse(-12, 52 + bodyBob, 9, 20, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(12, 52 + bodyBob, 9, 20, 0.2, 0, Math.PI * 2); ctx.fill();
+    // Shoes
+    ctx.fillStyle = '#6d4420';
+    ctx.beginPath(); ctx.ellipse(-14, 68 + bodyBob, 11, 7, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(14, 68 + bodyBob, 11, 7, 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Body
+    const bodyGrad = ctx.createLinearGradient(-20, 10, 20, 50);
+    bodyGrad.addColorStop(0, '#97B76B');
+    bodyGrad.addColorStop(1, '#7a9a52');
+    ctx.save();
+    ctx.beginPath(); roundRect(ctx, -22, 10 + bodyBob, 44, 44, 14);
+    ctx.fillStyle = bodyGrad;
+    ctx.shadowColor = 'rgba(0,0,0,0.1)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+    ctx.fill(); ctx.shadowBlur = 0;
+    // Star on shirt
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = '16px serif'; ctx.textAlign = 'center';
+    ctx.fillText('⭐', 0, 36 + bodyBob);
+    ctx.restore();
+
+    // Arms
+    const armSwing = Math.sin(t * 0.6) * 12;
+    ctx.save();
+    ctx.strokeStyle = '#fcd9a8'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+    // Left arm (reaching toward blocks)
+    ctx.save();
+    ctx.translate(-22, 22 + bodyBob);
+    ctx.rotate((-0.7 + Math.sin(t * 0.5) * 0.3) * (Math.PI / 180) * 30);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-28, 18); ctx.stroke();
+    ctx.restore();
+    // Right arm
+    ctx.save();
+    ctx.translate(22, 22 + bodyBob);
+    ctx.rotate((0.5 + Math.cos(t * 0.4) * 0.2) * (Math.PI / 180) * 30);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(24, 20); ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+
+    // Neck
+    ctx.fillStyle = '#fcd9a8';
+    ctx.beginPath(); ctx.ellipse(0, 6 + bodyBob, 8, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Head position
+    const headBob = Math.sin(t * 0.7) * 1.5;
+    const headTilt = look === 1 ? 0.15 : look === 2 ? -0.1 : 0;
+
+    ctx.save();
+    ctx.translate(0, -28 + headBob);
+    ctx.rotate(headTilt);
+
+    // Hair back
+    ctx.fillStyle = '#8B5A2B';
+    ctx.beginPath(); ctx.ellipse(0, -18, 26, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Head
+    const headGrad = ctx.createRadialGradient(-6, -8, 2, 0, 0, 26);
+    headGrad.addColorStop(0, '#fde5b8'); headGrad.addColorStop(1, '#fcd9a8');
+    ctx.beginPath(); ctx.ellipse(0, 0, 24, 26, 0, 0, Math.PI * 2);
+    ctx.fillStyle = headGrad;
+    ctx.shadowColor = 'rgba(0,0,0,0.1)'; ctx.shadowBlur = 10;
+    ctx.fill(); ctx.shadowBlur = 0;
+
+    // Ear
+    ctx.fillStyle = '#fcd9a8';
+    ctx.beginPath(); ctx.ellipse(-24, 2, 7, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(24, 2, 7, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Eyes
+    const eyeX = look === 1 ? 2 : look === 2 ? -2 : 0;
+    const blink = Math.sin(t * 0.4) > 0.96;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(-9, -4, 7, blink ? 1.5 : 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(9, -4, 7, blink ? 1.5 : 8, 0, 0, Math.PI * 2); ctx.fill();
+    if (!blink) {
+      ctx.fillStyle = '#3d2010';
+      ctx.beginPath(); ctx.ellipse(-9 + eyeX, -3, 4.5, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(9 + eyeX, -3, 4.5, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(-7 + eyeX, -5, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(11 + eyeX, -5, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Eyebrows
+    ctx.strokeStyle = '#8B5A2B'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-15, -13); ctx.quadraticCurveTo(-9, -16, -3, -13); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3, -13); ctx.quadraticCurveTo(9, -16, 15, -13); ctx.stroke();
+
+    // Cheeks
+    ctx.fillStyle = 'rgba(245,160,120,0.45)';
+    ctx.beginPath(); ctx.ellipse(-17, 5, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(17, 5, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Mouth
+    if (laugh) {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(0, 12, 9, 0, Math.PI); ctx.fill();
+      ctx.strokeStyle = '#8B5A2B'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 12, 9, 0, Math.PI); ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#8B5A2B'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-8, 11); ctx.quadraticCurveTo(0, 17, 8, 11); ctx.stroke();
+    }
+
+    // Hair top / fringe
+    ctx.fillStyle = '#8B5A2B';
+    ctx.beginPath(); ctx.ellipse(0, -22, 22, 12, 0, Math.PI, Math.PI * 2); ctx.fill();
+    // Hair tufts
+    ctx.beginPath(); ctx.ellipse(-16, -18, 10, 16, -0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(16, -18, 10, 16, 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -28, 8, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore(); // head
+    ctx.restore(); // main
+  }
+
+  drawScene();
+})();
+</script>
+</body>
+</html>
